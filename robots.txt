@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kuni29.github.io/hiroineko/sitemap.xml

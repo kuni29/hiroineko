@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ひろいねこ | ドット絵の子ねこと暮らす iPhone・iPad のアプリとウィジェット</title>
+<meta name="description" content="雨の夜、段ボール箱で見つけた子ねこと暮らす、iPhone・iPad のアプリです。ドット絵のねこが、本物の時計で起きて、食べて、眠ります。ホーム画面に置ける猫のウィジェットつき。ダウンロードは無料で、はじめの7日間はすべてのお世話ができます。">
+<link rel="canonical" href="https://kuni29.github.io/hiroineko/">
+<link rel="alternate" hreflang="ja" href="https://kuni29.github.io/hiroineko/">
+<link rel="alternate" hreflang="en" href="https://kuni29.github.io/hiroineko/en/">
+<link rel="alternate" hreflang="x-default" href="https://kuni29.github.io/hiroineko/en/">
+<meta name="apple-itunes-app" content="app-id=6836693162">
+<meta name="theme-color" content="#1a2029">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ひろいねこ">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="ひろいねこ | 雨の夜に拾ったねこと暮らす">
+<meta property="og:description" content="ドット絵の子ねこと、本物の時計で暮らす iPhone・iPad のアプリ。ホーム画面のウィジェットつき。">
+<meta property="og:url" content="https://kuni29.github.io/hiroineko/">
+<meta property="og:image" content="https://kuni29.github.io/hiroineko/img/og-ja.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="雨の夜の道で、段ボール箱から顔を出すキジ三毛の子ねこ。ドット絵">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" href="fonts/ZenKakuGothicNew-Bold-lp.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "ひろいねこ",
+  "alternateName": "Hiroineko: Virtual Cat Widget",
+  "description": "雨の夜、段ボール箱で見つけた子ねこと、本物の時計で暮らすドット絵のアプリ。ホーム画面とロック画面のウィジェットつき。",
+  "applicationCategory": "GameApplication",
+  "applicationSubCategory": "デジタルペット",
+  "operatingSystem": "iOS 17.0 以降, iPadOS 17.0 以降",
+  "url": "https://kuni29.github.io/hiroineko/",
+  "installUrl": "https://apps.apple.com/jp/app/id6836693162",
+  "image": "https://kuni29.github.io/hiroineko/img/og-ja.png",
+  "inLanguage": ["ja", "en"],
+  "datePublished": "2026-11-25",
+  "contentRating": "4+",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" },
+  "author": { "@type": "Organization", "name": "noct" }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">本文へ進む</a>
+
+<header class="hero">
+  <div class="rain" aria-hidden="true"><i></i><i></i></div>
+  <div class="top">
+    <img class="logo px" src="img/logo.png" width="712" height="226" alt="ひろいねこ">
+    <nav aria-label="言葉とページ"><a href="press/">素材</a><a href="en/" lang="en" hreflang="en">English</a></nav>
+  </div>
+  <div class="title">
+    <h1><span class="ph">雨の夜に</span><span class="ph">拾ったねこと</span><span class="ph">暮らす</span></h1>
+  </div>
+  <div class="stage">
+    <div class="lamp"></div>
+    <div class="kit" role="img" aria-label="雨の夜の道。段ボール箱から子ねこが顔を出して、こちらを見上げている。ドット絵" style="--c:3;--r:4"></div>
+  </div>
+  <div class="road">
+    <div class="peek">
+      <button class="btn" id="peek" type="button" hidden>箱を のぞく</button>
+      <p id="say" aria-live="polite">せいご1か月くらいの、キジみけの子ねこが見上げています。</p>
+    </div>
+  </div>
+  <div class="intro">
+    <p class="lede"><span class="nb">ひろいねこ</span>は、<span class="nb">iPhone</span> と <span class="nb">iPad</span> で、ドット絵の子ねこと暮らすデジタルペットのアプリです。ねこは本物の時計で起きて、食べて、眠ります。ホーム画面のウィジェットからも、様子が見られます。</p>
+    <div class="get">
+      <a class="badge" href="https://apps.apple.com/jp/app/id6836693162"><img src="img/app-store-badge-ja.svg" width="142" height="52" alt="App Store からダウンロード"></a>
+      <p>ダウンロードは無料です。<br>アプリの中で購入できる物があります。</p>
+    </div>
+  </div>
+  <div class="now"><p id="now">ねこは、あなたの時計に合わせて暮らします。</p><button class="still" id="still" type="button" hidden>動きを止める</button></div>
+</header>
+
+<main id="main">
+
+<section class="scene first" style="--wall:#e3e7db" id="first-day">
+  <video data-loop muted loop playsinline preload="none" poster="img/first-day.png" width="3840" height="1646" aria-label="段ボール箱から三毛の子ねこが出てきて、床を歩き、ころんと転がって、すわる。音のない動画"><source src="img/first-day.mp4" type="video/mp4"></video>
+  <div class="in"><div class="txt">
+    <p class="clock">1<small>日目</small></p>
+    <h2><span class="ph">拾った日に</span><span class="ph">箱から出てきます</span></h2>
+    <p>柄も目の色も性格も、箱をのぞいた瞬間に決まります。名前をつけて、つれて帰りましょう。その日のうちに、子ねこがプレゼントを見つけます。3つから1つ選べます。</p>
+    <p class="note">見た目は2,058種類です。柄41、目の色7、しっぽ3、めずらしい模様4の組み合わせのうち、アプリに出てくる物を数えました。</p>
+  </div></div>
+</section>
+
+<section class="scene two" style="--wall:#bfc7c1;--cat:272;--at:50%;--atw:33%;--clear:42" id="morning">
+  <img class="room" src="img/room-dawn.png" width="640" height="360" alt="夜明けの部屋で、キジ三毛のねこがお皿のごはんを食べている" loading="lazy">
+  <div class="in">
+    <div class="txt">
+      <p class="clock"><time datetime="06:00">6:00</time></p>
+      <h2><span class="ph">朝ごはんは</span><span class="ph">ホーム画面から</span></h2>
+      <p>朝と夕方に、ごはんの時間があります。ウィジェットの「ごはん」を押すと、アプリを開かずにあげられます。</p>
+      <p>お世話は1日2回で足ります。忙しい日も、ねこはおうちで元気に過ごしています。</p>
+      <p class="note">ウィジェットは、ホーム画面とロック画面に置けます。「ごはん」のボタンは、中と大の大きさに出ます。</p>
+    </div>
+    <div class="widgets">
+      <figure><img src="img/widget-ja-before.png" width="1092" height="510" alt="ウィジェット。部屋にいるねこと「ごはん」のボタン" loading="lazy"><figcaption>「ごはん」を押すと</figcaption></figure>
+      <figure><img src="img/widget-ja-after.png" width="1092" height="510" alt="ウィジェット。ねこがお皿のごはんを食べている" loading="lazy"><figcaption>その場で食べはじめます</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="scene r" style="--wall:#d9e1d6;--cat:207;--at:46%;--atw:26%;--clear:116" id="noon">
+  <img class="room" src="img/room-noon.png" width="640" height="360" alt="昼の部屋。大きな窓の下の日なたで、キジ三毛のねこが前足をたたんで丸くなっている" loading="lazy">
+  <div class="in"><div class="txt">
+    <p class="clock"><time datetime="11:00">11:00</time></p>
+    <h2><span class="ph">昼は</span><span class="ph">よく眠ります</span></h2>
+    <p>ねこは、端末の時計に合わせて暮らします。昼と夜中はよく眠り、朝と夕方は元気です。</p>
+    <p>ひなたぼっこ、毛づくろい、へそ天。しぐさは20種類あります。見つけたしぐさは、「うちの子手帳」の図鑑に残ります。</p>
+  </div></div>
+</section>
+
+<section class="scene" style="--wall:#d9e1d6;--cat:424;--at:48%;--atw:74%;--clear:52" id="evening">
+  <img class="room" src="img/room-evening.png" width="640" height="360" alt="夕方の部屋で、キジ三毛のねこが柱の爪とぎに前足をかけている" loading="lazy">
+  <div class="in"><div class="txt">
+    <p class="clock"><time datetime="17:00">17:00</time></p>
+    <h2><span class="ph">夕方は</span><span class="ph">遊びます</span></h2>
+    <p>ボールを転がすと、追いかけます。なでると、のどを鳴らしてハートが出ます。指で抱き上げて、爪とぎのそばで下ろすと、爪とぎをします。</p>
+    <p>ごはんやしぐさでポイントがたまり、クッションやキャットウォークと交換できます。交換に使うのは、ポイントだけです。</p>
+  </div></div>
+</section>
+
+<section class="grow" id="grow">
+  <div class="in"><div class="txt">
+    <p class="clock">84<small>日</small></p>
+    <h2><span class="ph">3か月ほどで</span><span class="ph">大人になります</span></h2>
+    <p>本物の猫の4倍の速さで育ちます。「うちの子手帳」の1ページ目は、雨の夜に拾った日の絵です。</p>
+  </div></div>
+  <div class="floor"><ol class="in">
+    <li><img class="px" src="img/grow-1.png" style="--w:27" width="27" height="23" alt="青い目の、小さな子ねこ" loading="lazy"><span><b>拾った日</b>目はまだ青い</span></li>
+    <li><img class="px" src="img/grow-2.png" style="--w:30" width="30" height="29" alt="ひとまわり大きくなった子ねこ" loading="lazy"><span><b>15日ほど</b>目の色が決まる</span></li>
+    <li><img class="px" src="img/grow-3.png" style="--w:34" width="34" height="35" alt="大人になった同じねこ" loading="lazy"><span><b>84日ほど</b>大人になる</span></li>
+  </ol></div>
+</section>
+
+<section class="scene r" style="--wall:#d9e1d6;--cat:211;--at:50%;--atw:28%;--clear:116" id="visit">
+  <img class="room" src="img/room-visit.png" width="640" height="360" alt="昼の部屋で、キジ三毛の子ねこと、灰色のマヌルネコの子が鼻を近づけている" loading="lazy">
+  <div class="in"><div class="txt">
+    <p class="clock">7<small>日のうち1日</small></p>
+    <h2><span class="ph">マヌルネコの子が</span><span class="ph">遊びに来ます</span></h2>
+    <p>無料の7日間のうち1日、マヌルネコの子が遊びに来ます。夜の8時には、やまに帰ります。</p>
+  </div></div>
+</section>
+
+<section class="kinds" id="second">
+  <div class="in"><div class="txt">
+    <h2><span class="ph">2匹目は</span><span class="ph">4種類から選べます</span></h2>
+    <p>2匹目を迎えるのは有料です。本物のマヌルネコ、ユキヒョウ、スナネコは、野生のねこです。</p>
+  </div></div>
+  <div class="floor"><ul class="in">
+    <li><img class="px" src="img/kind-kitten.png" style="--w:27" width="27" height="23" alt="" loading="lazy"><span><b>子ねこ</b></span></li>
+    <li><img class="px" src="img/kind-manul.png" style="--w:31" width="31" height="21" alt="" loading="lazy"><span><b>マヌルネコ</b></span></li>
+    <li><img class="px" src="img/kind-snow.png" style="--w:32" width="32" height="21" alt="" loading="lazy"><span><b>ユキヒョウ</b></span></li>
+    <li><img class="px" src="img/kind-sand.png" style="--w:30" width="30" height="25" alt="" loading="lazy"><span><b>スナネコ</b></span></li>
+  </ul></div>
+</section>
+
+<section class="plain" id="price"><div class="in">
+  <h2><span class="ph">はじめの7日間は</span><span class="ph">無料です</span></h2>
+  <p>拾った日から7日間は、すべてのお世話ができます。8日目からは、購入するまで、ねこが自分でお皿のごはんを食べて、元気に暮らします。その間は、なでる、抱っこ、手わたしのごはん、ウィジェットが止まります。手帳は、いつでも見られます。</p>
+  <table class="stack">
+    <caption>値段(日本の App Store。税込み。どれも買い切り)</caption>
+    <thead><tr><th scope="col">プラン</th><th scope="col">値段</th><th scope="col">できること</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">はじめの7日間</th><td class="yen">0円</td><td>すべてのお世話、ウィジェット</td></tr>
+      <tr><th scope="row">一匹プラン</th><td class="yen">980円</td><td>8日目からも、すべてのお世話とウィジェットが続きます。ねこと記録は、そのままです</td></tr>
+      <tr><th scope="row">2匹目お迎えプラン</th><td class="yen">1,980円</td><td>一匹プランの中身に、2匹目のなかまと、好きな色の首輪が付きます</td></tr>
+      <tr><th scope="row">2匹目お迎え(あとから)</th><td class="yen">1,000円</td><td>一匹プランを買ったあとに、2匹目のなかまと首輪を足します</td></tr>
+    </tbody>
+  </table>
+  <div class="cols">
+    <div>
+      <h3>月額も、広告も、くじもありません</h3>
+      <p>お支払いは、大人の方が購入を選んだ時の買い切りだけです。購入の画面は、計算の答えで開く<span class="nb">「大人の方へ」</span>の中にあります。ファミリー共有の「承認と購入のリクエスト」を使っている端末では、購入の前に保護者の承認が入ります。</p>
+    </div>
+    <div>
+      <h3>データは集めません</h3>
+      <p>記録は、その端末の中だけに保存します。ログインも会員登録もありません。ネットにつながなくても遊べます。通信するのは、購入の時だけです。</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="plain" style="background:var(--surface)" id="qa"><div class="in">
+  <h2>よくある質問</h2>
+  <dl class="qa">
+    <div><dt>忙しくて開けない日は、どうなりますか</dt><dd>ねこは自分でお皿のごはんを食べて、元気に過ごしています。</dd></div>
+    <div><dt>端末を替えても、同じねこと暮らせますか</dt><dd>ねこの記録は、iPhone・iPad の iCloud バックアップに入ります。新しい端末では、バックアップから戻してください。</dd></div>
+    <div><dt>通知は来ますか</dt><dd>端末で許可した時だけ届きます。1日に1つまでで、音は鳴りません。大人の方が設定で「しっかり」を選ぶと、2つまでになります。</dd></div>
+    <div><dt>縦に持って遊べますか</dt><dd>横向きで遊びます。縦に持っても、横向きの画面が出ます。</dd></div>
+  </dl>
+  <h3 style="margin-top:56px;font-size:20px">動く端末</h3>
+  <dl class="spec" style="margin-top:12px">
+    <dt>対応</dt><dd>iPhone(iOS 17.0 以降)、iPad(iPadOS 17.0 以降)</dd>
+    <dt>種類</dt><dd>ねこを育てるデジタルペットのアプリ</dd>
+    <dt>大きさ</dt><dd>約5MB</dd>
+    <dt>画面の言葉</dt><dd>日本語、英語</dd>
+    <dt>対象年齢</dt><dd>4歳以上(App Store の年齢区分)</dd>
+  </dl>
+</div></section>
+
+<section class="scene r end" style="--wall:#9fa6a5;--cat:245;--at:52%;--atw:32%;--clear:116" id="night">
+  <img class="room" src="img/room-night.png" width="640" height="360" alt="夜の部屋。月の見える窓のそばで、キジ三毛のねこが丸くなって眠っている" loading="lazy">
+  <div class="in"><div class="txt">
+    <p class="clock"><time datetime="22:30">22:30</time></p>
+    <h2><span class="ph">夜は</span><span class="ph">ねこも寝ています</span></h2>
+    <p>夜の10時を過ぎると、ねこはよく眠ります。起こさなくて大丈夫です。明け方には、起きて歩き回っています。</p>
+    <p><a class="golink" href="https://apps.apple.com/jp/app/id6836693162"><span><span class="nb">App Store</span> で <span class="nb">ひろいねこ</span>を見る</span></a></p>
+    <div class="qr"><img src="img/qr-ja.png" width="116" height="116" alt="App Store のひろいねこのページへの QR コード"><p>iPhone か iPad のカメラで読むと、<br>App Store のページが開きます。</p></div>
+  </div></div>
+</section>
+
+</main>
+
+<footer class="foot"><div class="in">
+  <ul>
+    <li><a href="press/">紹介してくださる方へ(素材)</a></li>
+    <li><a href="https://sites.google.com/view/hiroineko-noct">サポート</a></li>
+    <li><a href="https://sites.google.com/view/hiroineko-noct/privacy">プライバシーポリシー</a></li>
+    <li><a href="https://sites.google.com/view/hiroineko-noct/tokushoho">特定商取引法に基づく表記</a></li>
+    <li><a href="en/" lang="en" hreflang="en">English</a></li>
+  </ul>
+  <small>作り手: noct。値段は2026年12月23日のものです。このページは、Cookie も計測も使っていません。<br>App Store、Apple、Apple のロゴ、iPhone、iPad は、米国およびその他の国で登録された Apple Inc. の商標です。iPhone の商標は、アイホン株式会社のライセンスに<span class="nb">もとづき</span>使用されています。</small>
+</div></footer>
+<script src="js/site.js" defer></script>
+</body>
+</html>
