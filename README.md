@@ -18,15 +18,21 @@ http://127.0.0.1:8791/ を開きます。
 
 ## 公開する(GitHub Pages)
 
-まだ公開していません。リモートも作っていません。
-コミットの作者は、このフォルダの中だけ noct にしてあります(公開すると履歴も見えるため)。別の Mac で直す時は、先に `git config user.name noct` と `git config user.email noct.kuni29@gmail.com` を設定します。
+2026年12月24日に公開しました。https://kuni29.github.io/hiroineko/
 
-1. GitHub に `hiroineko` という名前の公開リポジトリを作る
-2. このフォルダを `main` に push する
-3. リポジトリの Settings の Pages で、Source を「Deploy from a branch」、Branch を `main` の `/ (root)` にする
-4. 数分待って https://kuni29.github.io/hiroineko/ を開く
-5. `python3 tools/check.py --net` で、外のリンクも含めて点検する
-6. Google Search Console に `https://kuni29.github.io/hiroineko/sitemap.xml` を登録する
+- `main` に push すると、数分でページが替わります(Settings の Pages は、`main` の `/ (root)`)
+- 替わったら `python3 tools/check.py --net` で、外のリンクも含めて点検します
+- コミットの作者は、このフォルダの中だけ noct にしてあります(公開すると履歴も見えるため)。別の Mac で直す時は、先に `git config user.name noct` と `git config user.email noct.kuni29@gmail.com` を設定します
+- Google Search Console に `https://kuni29.github.io/hiroineko/sitemap.xml` を登録すると、検索に出るのが早くなります
+
+### App Store へのリンクの印
+
+App Store へのリンクには、どのページから来たかが分かる印(`ct`)を付けています。数は App Store Connect の分析のキャンペーンに出ます(はじめて入れた人が5人以上になってから)。ページに計測の部品は入れていません。
+
+| 印 | 付けた所 |
+|---|---|
+| `lp` | 紹介の2枚のボタンとリンク、QR コード、iPhone の Safari の上に出る帯 |
+| `press` | 素材の2枚の表のリンク。見えている字は、記事に写せるよう印のない形 |
 
 `robots.txt` は、ドメインのいちばん上(https://kuni29.github.io/robots.txt)に置いた時だけ効きます。
 `/hiroineko/` の下に置く間は、サイトマップは 6 の登録で知らせます。
