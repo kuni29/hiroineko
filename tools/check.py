@@ -7,7 +7,7 @@
 import html.parser, json, os, re, struct, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PAGES = ["index.html", "en/index.html", "press/index.html", "en/press/index.html"]
+PAGES = ["index.html", "en/index.html", "press/index.html", "en/press/index.html", "nade/index.html"]
 SITE = "https://kuni29.github.io/hiroineko/"
 VOID = set("area base br col embed hr img input link meta source track wbr".split())
 bad, ext, used = [], {}, set()
@@ -104,12 +104,14 @@ for p, q in parsed.items():
         if round(os.path.getsize(f) / 1024) != int(m[3]): ng(p, "重さの表記が違う %s 実物 %dKB" % (m[4], round(os.path.getsize(f) / 1024)))
         if png_size(f) and png_size(f) != (int(m[1]), int(m[2])): ng(p, "画素の表記が違う " + m[4])
 
-css = open(os.path.join(ROOT, "css/site.css"), encoding="utf-8").read()
+css = open(os.path.join(ROOT, "css/site.css"), encoding="utf-8").read() + open(os.path.join(ROOT, "css/nade.css"), encoding="utf-8").read()
 for u in re.findall(r"url\(\"([^\"]+)\"\)", css):
     f = os.path.normpath(os.path.join(ROOT, "css", u)); used.add(os.path.relpath(f, ROOT))
     if not os.path.isfile(f): ng("css/site.css", "無いファイル " + u)
 if re.search(r"@import|https?://", css): ng("css/site.css", "外から読む物がある")
 if re.search(r"fetch\(|XMLHttp|sendBeacon|localStorage|cookie\s*=|https?://", open(os.path.join(ROOT, "js/site.js"), encoding="utf-8").read()): ng("js/site.js", "通信か保存がある")
+nj = open(os.path.join(ROOT, "js/nade.js"), encoding="utf-8").read()
+if re.search(r"XMLHttp|sendBeacon|localStorage|sessionStorage|cookie\s*=", nj) or re.findall(r"fetch\((.{6})", nj) != ['"snd/"']: ng("js/nade.js", "通信か保存がある(読んでよいのは snd/ の音だけ)")
 
 total = 0
 for d, _, fs in os.walk(ROOT):

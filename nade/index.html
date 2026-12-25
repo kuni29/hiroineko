@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>箱の子ねこを、なでて ねむらせる | ひろいねこ</title>
+<meta name="description" content="雨の夜の段ボール箱に、子ねこがいます。なでて、ねむらせてください。ブラウザで1分ほどで遊べる、ドット絵の小さなゲームです。">
+<link rel="canonical" href="https://kuni29.github.io/hiroineko/nade/">
+<meta name="theme-color" content="#1a2029">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ひろいねこ">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="箱の子ねこを、なでて ねむらせる">
+<meta property="og:description" content="雨の夜の段ボール箱に、子ねこがいます。ブラウザで1分ほどで遊べます。">
+<meta property="og:url" content="https://kuni29.github.io/hiroineko/nade/">
+<meta property="og:image" content="https://kuni29.github.io/hiroineko/img/og-nade.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="雨の夜の段ボール箱から、白黒ハチワレの子ねこが顔を出している。白い手が、頭をなでようとしている。ドット絵">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="preload" href="../fonts/ZenKakuGothicNew-Bold-lp.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="kittens.png" as="image">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/nade.css">
+</head>
+<body class="nade">
+<main class="play" id="play" data-step="closed">
+  <canvas id="cv" aria-hidden="true"></canvas>
+  <div class="top">
+    <a href="../"><img class="logo px" src="../img/logo.png" width="712" height="226" alt="ひろいねこの紹介ページ"></a>
+    <button class="still" id="snd" type="button" aria-pressed="true">音を消す</button>
+  </div>
+  <h1><span class="ph">箱の子ねこを</span><span class="ph">なでて、ねむらせる</span></h1>
+  <div class="field" id="stage"></div>
+  <div class="floor-text">
+    <div class="turn">
+      <p id="say" aria-live="polite">雨の夜。箱から、小さな声が します。</p>
+      <button class="btn" id="open" type="button">箱を のぞく</button>
+      <button class="still" id="rub" type="button" hidden>ボタンで なでる</button>
+    </div>
+    <section class="fin" id="fin" hidden aria-labelledby="fin-h">
+      <h2 id="fin-h" tabindex="-1"><span class="ph">ねむりました。</span><span class="ph">雨も やみました。</span></h2>
+      <p id="who"></p>
+      <div class="again"><button class="btn" id="more" type="button">ほかの箱を のぞく</button><a class="share" id="share" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener">X で見せる</a></div>
+      <div class="next">
+        <a class="badge" href="https://apps.apple.com/jp/app/apple-store/id6836693162?pt=129830979&amp;ct=nade&amp;mt=8"><img src="../img/app-store-badge-ja.svg" width="142" height="52" alt="App Store からダウンロード"></a>
+        <p>拾った子と暮らすアプリ<span class="nb">「ひろいねこ」</span>。<span class="nb">iPhone・iPad</span> 用で、ダウンロードは無料です。</p>
+      </div>
+    </section>
+  </div>
+</main>
+<footer class="foot"><div class="in">
+  <ul>
+    <li><a href="../">ひろいねこの紹介</a></li>
+    <li><a href="https://sites.google.com/view/hiroineko-noct">サポート</a></li>
+    <li><a href="https://sites.google.com/view/hiroineko-noct/privacy">プライバシーポリシー</a></li>
+  </ul>
+  <small>作り手: noct。このページは、Cookie も計測も使っていません。遊んだ内容は、どこにも残りません。App Store へのリンクには、このページから来たことが分かる印だけを付けています。アプリの中には、購入できる物があります。<br>App Store、Apple、Apple のロゴ、iPhone、iPad は、米国およびその他の国で登録された Apple Inc. の商標です。iPhone の商標は、アイホン株式会社のライセンスに<span class="nb">もとづき</span>使用されています。</small>
+</div></footer>
+<script src="../js/nade.js" defer></script>
+</body>
+</html>

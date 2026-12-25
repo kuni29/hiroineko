@@ -1,0 +1,31 @@
+/* 箱の子ねこを、なでて ねむらせる 1ページ。色と字は site.css の決まりをそのまま使う */
+.nade{background:var(--road)}
+.play{position:relative;overflow:clip;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(150px,1fr) auto;
+  min-height:100vh;min-height:100svh;background:var(--night);color:var(--night-ink);--focus:#7fd1bb}
+.play>*{position:relative;z-index:1;grid-area:auto}
+#cv{position:absolute;z-index:0;inset:0;width:100%;height:100%;image-rendering:pixelated;touch-action:pan-y}
+.play .top,.play h1,.play .field{pointer-events:none}
+.play .top a,.play .top button{pointer-events:auto}
+.play .top{padding-inline:max(var(--pad),env(safe-area-inset-left));padding-top:12px}
+.play .top>a{flex:0 1 128px}
+.play h1{position:absolute;z-index:1;top:64px;left:0;right:0;text-align:center;padding:0 var(--pad);font-size:clamp(24px,6.6vw,34px);transition:opacity .5s}
+.play[data-step="done"] h1{opacity:0}
+.floor-text{min-height:322px;padding:calc(var(--dot-px,6px)*3.6 + 2px) var(--pad) max(20px,env(safe-area-inset-bottom));display:grid;justify-items:center;align-content:start}
+.turn{display:grid;justify-items:center;gap:16px;text-align:center}
+.turn p{min-height:1.8em;font-size:17px}
+.fin{width:min(100%,540px);animation:come .6s cubic-bezier(.2,.8,.2,1) both}
+.fin[hidden]{display:none}
+.fin h2{font-size:clamp(18px,5.4vw,28px);outline:none}
+.fin>p{margin-top:4px;color:var(--night-sub)}
+.again{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;margin-top:14px}
+.share{display:inline-flex;align-items:center;min-height:48px;font-weight:700}
+.next{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:16px;margin-top:18px;padding-top:18px;border-top:1px solid #313a45}
+.next p{font-size:15px;line-height:1.6;color:var(--night-sub)}
+@keyframes come{from{opacity:0;translate:0 10px}}
+.play h1{text-shadow:0 0 6px var(--night),0 0 2px var(--night)}
+.nade .foot::before{display:none}
+.nade .foot .in{border-top:1px solid #313a45}
+@media(min-width:1000px){.play .top{padding-inline:max(var(--pad),(100vw - 1160px)/2)}.play .top>a{flex-basis:170px}.floor-text{min-height:292px}}
+@media(max-height:740px){.play:not([data-step="closed"]) h1{opacity:0}}
+@media(max-height:560px){.play h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media(prefers-reduced-motion:reduce){.fin{animation:none}.play h1{transition:none}}
