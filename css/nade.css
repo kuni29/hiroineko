@@ -21,6 +21,7 @@
 .share{display:inline-flex;align-items:center;min-height:48px;font-weight:700}
 .next{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:16px;margin-top:18px;padding-top:18px;border-top:1px solid #313a45}
 .next p{font-size:15px;line-height:1.6;color:var(--night-sub)}
+@media(max-width:379px){.next{grid-template-columns:auto}}
 @keyframes come{from{opacity:0;translate:0 10px}}
 .play h1{text-shadow:0 0 6px var(--night),0 0 2px var(--night)}
 .nade .foot::before{display:none}
