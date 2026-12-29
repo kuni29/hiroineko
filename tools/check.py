@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""出す前の点検。python3 tools/check.py (外のリンクも見る時は --net を付ける)。標準の部品だけで動く。
+"""出す前の点検。python3 tools/check.py (外のリンクと、店の名前・版も見る時は --net を付ける)。標準の部品だけで動く。
 
 見る物: タグの閉じ忘れ、id の重なり、ページの中のリンク、絵とファイルの有無、絵の大きさの表記、代わりの文(alt)、
 見出しの順、構造化データ、外から読む物が無いこと、重さ、日本語のページの字(CP932)、英語のページの字(ASCII)、使わない言葉。
@@ -126,5 +126,15 @@ if "--net" in sys.argv:
         c = subprocess.run(["curl", "-sL", "-o", "/dev/null", "-m", "40", "-w", "%{http_code}", u], stdout=subprocess.PIPE).stdout.decode()
         print(c, u)
         if c != "200": ng(p, "外のリンク %s %s" % (c, u))
+    # 素材のページの「App Store での名前」と「いまの版」が、店に出ている物と同じか(2026-12-30。1.10 の時に直し忘れた)
+    for p, c in (("press/index.html", "jp"), ("en/press/index.html", "us")):
+        try:
+            r = json.loads(subprocess.run(["curl", "-s", "-m", "40", "https://itunes.apple.com/lookup?id=6836693162&country=" + c], stdout=subprocess.PIPE).stdout)["results"][0]
+        except Exception:
+            ng(p, "店の版が読めない(%s)" % c); continue
+        t = open(os.path.join(ROOT, p), encoding="utf-8").read()
+        print(c, r["version"], r["trackName"])
+        if r["trackName"] not in t: ng(p, "店の名前とちがう。店は " + r["trackName"])
+        if not re.search(r"<td>%s ?\(" % re.escape(r["version"]), t): ng(p, "いまの版が店とちがう。店は " + r["version"])
 print("\n".join(bad) if bad else "まちがい 0")
 sys.exit(1 if bad else 0)
